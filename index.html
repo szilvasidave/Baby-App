@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baby by age</title>
+<meta name="claude:search" content="A phone-style baby guide that shows, for each age from birth to three years, what a baby needs every day, what to avoid, which milestones to expect, what to feed, the German vaccine schedule, body checks such as head shape, safety and what to prepare next. Enter a birth date and it opens on the right age, with a daily checklist and a search box for quick questions like water or honey. Deep plum and old gold look with book-serif headings, like a parenting app or baby milestone tracker.">
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic-latin.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Libre Franklin";src:url(fonts/LibreFranklin-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Franklin";src:url(fonts/LibreFranklin-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+/* David Szilvasi design system: Damson (dark) and Bloom (light) */
+:root{color-scheme:light dark;
+--skin:light-dark(#f5f0ea,#1c0f22);--raised:light-dark(#fffdfa,#2a1733);
+--plum:light-dark(#5c2253,#6b2a61);--plum-deep:light-dark(#481a41,#55204d);--on-plum:#f8f1e7;
+--mark-plum:light-dark(#7a2f6e,#8f3a82);--flesh:#dfa83c;--on-flesh:#1c0f22;
+--wax:light-dark(#e6dccf,#e9e0d4);--wax-deep:light-dark(#d5c8b6,#d8ccbb);--on-wax:#1c0f22;
+--ink:light-dark(#1c0f22,#f6efe6);--muted:light-dark(#5e4c62,#c3b2c0);--line:light-dark(#dbd0c5,#3f2847);--line-strong:light-dark(#7d6a7f,#8f7a92);
+--ok:light-dark(#0a6a80,#4cc0d4);--watch:light-dark(#84580c,#dfa83c);--alert:light-dark(#b23a1e,#ff8f70);--focus:light-dark(#5c2253,#dfa83c);
+--display:Newsreader,Georgia,serif;--sans:"Libre Franklin",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--skin);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+::selection{background:var(--flesh);color:var(--on-flesh)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(16px,5vw);min-height:64px}
+.sig{display:inline-flex;align-items:center;gap:10px;font:500 20px/1 var(--display)}
+.sig em{font-weight:400}
+.mark{--m:28px;position:relative;display:inline-block;flex:none;width:var(--m);height:calc(var(--m)*1.125)}
+.mark::before,.mark::after{content:"";position:absolute;width:50%;height:var(--m)}
+.mark::before{left:0;top:0;background:var(--mark-plum);border-radius:999px 0 0 999px}
+.mark::after{right:0;bottom:0;background:var(--flesh);border-radius:0 999px 999px 0}
+.meta{font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero{position:relative;height:clamp(300px,70vw,400px)}
+.field{position:absolute;right:0;top:12.5%;bottom:0;width:46%;background:var(--plum);color:var(--on-plum)}
+.field::before{content:"";position:absolute;inset:0;background:var(--plum-deep);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22168%22 height=%22168%22 viewBox=%220 0 168 168%22%3E%3Ccircle cx=%2238%22 cy=%2246%22 r=%2217%22/%3E%3Cpath d=%22M44 30C52 14 66 8 80 10C76 24 62 32 44 30Z%22/%3E%3Cpath d=%22M122 104c13 2 19 16 17 29c-2 12-9 19-17 19c-8 0-15-7-17-19c-2-13 4-27 17-29z%22 transform=%22rotate%2824 122 128%29%22/%3E%3Cpath d=%22M118 28c10-9 24-10 34-4c-8 11-22 13-34 4z%22/%3E%3Ccircle cx=%2240%22 cy=%22128%22 r=%226%22/%3E%3C/svg%3E") 0 0 / 84px 84px;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22168%22 height=%22168%22 viewBox=%220 0 168 168%22%3E%3Ccircle cx=%2238%22 cy=%2246%22 r=%2217%22/%3E%3Cpath d=%22M44 30C52 14 66 8 80 10C76 24 62 32 44 30Z%22/%3E%3Cpath d=%22M122 104c13 2 19 16 17 29c-2 12-9 19-17 19c-8 0-15-7-17-19c-2-13 4-27 17-29z%22 transform=%22rotate%2824 122 128%29%22/%3E%3Cpath d=%22M118 28c10-9 24-10 34-4c-8 11-22 13-34 4z%22/%3E%3Ccircle cx=%2240%22 cy=%22128%22 r=%226%22/%3E%3C/svg%3E") 0 0 / 84px 84px}
+.field .note{position:absolute;left:24px;right:16px;bottom:16px;font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.plum{position:absolute;height:86%;width:auto;aspect-ratio:600/700;top:6%;left:54%;transform:translateX(-50%);overflow:visible}
+.pl-rind{fill:#2e1330}.pl-flesh{fill:var(--flesh)}.pl-flesh-deep{fill:#c07f28}.pl-flesh-light{fill:#f1d489}
+.pl-stone{fill:#74452a}.pl-stone-light{fill:#a56c3e}.pl-stone-deep{fill:#4e2c1c}
+.pl-plum-deep{fill:var(--plum-deep)}.pl-plum-mid{fill:var(--plum)}.pl-fruit{fill:var(--mark-plum)}
+.pl-bloom{fill:#b493c4}.pl-shine{fill:var(--on-plum)}.pl-leaf{fill:#5b8a4e}.pl-leaf-deep{fill:#3c6240}
+.stone{display:inline-block;width:.5em;height:.75em;margin:0 .7em;background:var(--flesh);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(18deg);vertical-align:-.08em}
+.words{padding:24px max(16px,5vw) 8px}
+h1{font:400 clamp(44px,11vw,64px)/1 var(--display);letter-spacing:-.015em;margin:0}
+h1 em{font-style:italic}
+.age{font-size:20px;line-height:1.25;margin:16px 0 24px;color:var(--muted)}
+.age b{font-weight:400;color:var(--ink)}
+.bd{font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:8px;max-width:280px}
+input[type=date],input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:4px;padding:8px 12px;background:var(--raised);color:var(--ink);font:16px var(--sans);width:100%}
+.field input[type=date]{background:var(--skin);border-color:transparent;letter-spacing:0;text-transform:none}
+.stages{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px max(16px,5vw);background:var(--skin);position:sticky;top:0;z-index:5;scrollbar-width:none}
+.stages button{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 16px;border-radius:4px;border:0;background:var(--raised);font:500 15px var(--sans);cursor:pointer;white-space:nowrap}
+.stages button[aria-pressed=true]{background:var(--flesh);color:var(--on-flesh)}
+.stages button .now{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+main{padding:0 max(16px,5vw) 40px}
+.find{margin:8px 0 8px}
+.hits:empty{display:none}
+.hit{padding:16px;background:var(--raised);margin-bottom:8px}
+.hit small{display:block;font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+section{padding:40px 0 0}
+h2{font:500 32px/1.08 var(--display);margin:0 0 8px}
+h2 em{font-style:italic;font-weight:400}
+.sub{color:var(--muted);margin:0 0 16px;font-size:16px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:14px 16px;display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;align-items:start}
+li:nth-child(odd){background:var(--raised)}
+li b{font-weight:600}
+li span.d{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.s{width:12px;height:12px;margin-top:6px;background:var(--c)}
+.s.ok{--c:var(--ok);border-radius:999px}
+.s.watch{--c:var(--watch);width:6px;margin-left:6px;border-radius:0 999px 999px 0}
+.s.alert{--c:var(--alert)}
+.s.none{background:var(--line-strong);width:6px;height:6px;margin-top:9px;margin-left:3px}
+.chk{appearance:none;width:22px;height:22px;border-radius:4px;border:2px solid var(--line-strong);margin:1px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--skin)}
+.chk:checked{background:var(--plum);border-color:var(--plum)}
+.chk:checked::after{content:"";width:6px;height:11px;border:solid var(--on-plum);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chkrow{position:relative}
+.chkrow label{cursor:pointer}
+.chkrow label::before{content:"";position:absolute;inset:0}
+.prog{height:8px;background:var(--raised);margin:0 0 8px}
+.prog i{display:block;height:100%;background:var(--flesh);transition:width .3s}
+.progt{font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.check{background:var(--wax);color:var(--on-wax);padding:16px;margin:16px 0 0;font-size:15px}
+.check b{font-weight:600}
+.sos{position:relative;background:var(--plum);color:var(--on-plum);padding:40px 24px 24px;margin:40px calc(-1*max(16px,5vw)) 0}
+.sos h2{color:var(--on-plum)}
+.sos li{grid-template-columns:minmax(0,1fr);padding:12px 0}
+.sos li:nth-child(odd){background:none}
+.num{font:400 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.nums{display:flex;gap:40px;flex-wrap:wrap;margin:16px 0 16px}
+.nums div{font:700 12px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+footer{font-size:14px;color:var(--muted);padding:40px 0 16px}
+footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="head">
+    <span class="sig"><span class="mark" aria-hidden="true"></span>Baby by age</span>
+    <span class="meta" id="meta">Germany<i class="stone"></i>2026</span>
+  </div>
+  <div class="hero">
+    <div class="field"><span class="note">Birth to 3 years</span></div>
+    <svg class="plum" viewBox="0 -50 600 700" aria-hidden="true"><g transform="translate(0 62)"><path class="pl-rind" d="M300 92 C 392 60, 536 150, 536 312 C 536 452, 430 566, 300 568 Z"/><path class="pl-flesh-deep" d="M300 92 C 392 60, 536 150, 536 312 C 536 452, 430 566, 300 568 Z" transform="translate(300 330) scale(0.93 0.95) translate(-300 -330)"/><path class="pl-flesh" d="M300 92 C 392 60, 536 150, 536 312 C 536 452, 430 566, 300 568 Z" transform="translate(300 322) scale(0.85 0.89) translate(-300 -330)"/><path class="pl-flesh-light" d="M300 176 C 388 178, 436 256, 426 334 C 416 410, 366 462, 300 464 Z"/><path class="pl-flesh-deep" d="M314.4 220.9 L332.4 126.5 L318.4 221.8 Z"/><path class="pl-flesh-deep" d="M332.7 223.9 L356.0 170.4 L337.8 226.4 Z"/><path class="pl-flesh-deep" d="M345.1 229.9 L374.2 180.5 L348.7 232.4 Z"/><path class="pl-flesh-deep" d="M364.7 240.6 L402.3 201.9 L368.2 244.5 Z"/><path class="pl-flesh-deep" d="M378.7 257.1 L441.1 215.6 L381.7 262.5 Z"/><path class="pl-flesh-deep" d="M379.7 283.6 L471.4 250.1 L381.2 288.6 Z"/><path class="pl-flesh-deep" d="M383.0 292.6 L449.7 278.8 L384.4 299.6 Z"/><path class="pl-flesh-deep" d="M390.9 312.3 L470.3 312.9 L391.1 318.2 Z"/><path class="pl-flesh-deep" d="M383.9 335.6 L438.0 351.1 L383.0 340.5 Z"/><path class="pl-flesh-deep" d="M382.8 356.2 L440.7 389.1 L380.5 362.3 Z"/><path class="pl-flesh-deep" d="M374.8 370.8 L448.2 430.9 L371.4 376.6 Z"/><path class="pl-flesh-deep" d="M368.1 386.8 L419.1 447.7 L363.4 392.5 Z"/><path class="pl-flesh-deep" d="M348.6 401.5 L400.0 499.1 L345.0 404.1 Z"/><path class="pl-flesh-deep" d="M338.8 414.5 L356.7 471.2 L333.5 417.0 Z"/><path class="pl-flesh-deep" d="M325.1 419.0 L342.6 513.7 L319.3 420.7 Z"/><path class="pl-flesh-light" d="M359.1 168.2 L366.7 138.8 L353.2 165.7 Z"/><path class="pl-flesh-light" d="M393.6 185.8 L405.3 162.8 L388.5 181.9 Z"/><path class="pl-flesh-light" d="M431.7 223.4 L449.6 205.9 L428.1 218.0 Z"/><path class="pl-flesh-light" d="M433.5 272.8 L458.2 260.4 L431.6 266.7 Z"/><path class="pl-flesh-light" d="M456.3 318.6 L484.9 315.0 L456.2 312.2 Z"/><path class="pl-flesh-light" d="M440.5 359.1 L466.9 363.0 L442.0 352.9 Z"/><path class="pl-flesh-light" d="M427.6 399.8 L445.9 407.2 L430.6 394.1 Z"/><path class="pl-flesh-light" d="M394.4 434.3 L416.1 454.9 L399.0 429.8 Z"/><path class="pl-flesh-light" d="M361.8 464.5 L374.8 485.7 L367.5 461.6 Z"/><path class="pl-flesh-deep" d="M300 216 C 360 222, 394 284, 384 342 C 375 394, 338 428, 300 430 Z"/><path class="pl-stone-deep" d="M300 228 C 352 236, 380 290, 371 342 C 362 386, 332 414, 300 416 Z"/><path class="pl-stone" d="M300 228 C 346 236, 368 288, 360 336 C 352 378, 328 404, 300 406 Z"/><path class="pl-stone-light" d="M300 244 C 332 252, 350 290, 346 328 C 336 300, 322 274, 300 266 Z"/><path class="pl-stone-deep" d="M314 296 q16 32 5 70 q-3 -36 -5 -70 z"/><path class="pl-stone-deep" d="M332 300 q12 26 2 58 q0 -30 -2 -58 z"/><path class="pl-stone-deep" d="M306 284 q6 50 -2 104 q-4 -52 2 -104 z"/></g><g><path class="pl-plum-deep" d="M300 92 C 208 60, 64 150, 64 312 C 64 452, 170 566, 300 568 Z"/><path class="pl-plum-mid" d="M300 92 C 208 60, 64 150, 64 312 C 64 452, 170 566, 300 568 Z" transform="translate(300 324) scale(0.95 0.97) translate(-300 -330)"/><path class="pl-fruit" d="M300 92 C 208 60, 64 150, 64 312 C 64 452, 170 566, 300 568 Z" transform="translate(300 312) scale(0.84 0.9) translate(-300 -330)"/><path class="pl-bloom" opacity=".5" d="M252 150 C 186 158, 128 222, 118 304 C 112 356, 132 392, 156 366 C 172 302, 212 236, 272 204 C 296 190, 284 148, 252 150 Z"/><path class="pl-bloom" opacity=".32" d="M210 420 C 180 440, 176 486, 206 506 C 236 520, 268 500, 262 470 C 256 442, 234 412, 210 420 Z"/><path class="pl-shine" opacity=".8" d="M176 208 C 156 226, 144 252, 143 276 C 156 252, 172 234, 190 220 C 196 214, 186 200, 176 208 Z"/><circle class="pl-bloom" cx="260" cy="163" r="2.5"/><circle class="pl-bloom" cx="197" cy="492" r="3.2"/><circle class="pl-bloom" cx="258" cy="244" r="2.4"/><circle class="pl-bloom" cx="277" cy="192" r="2.0"/><circle class="pl-bloom" cx="135" cy="226" r="2.6"/><circle class="pl-bloom" cx="205" cy="238" r="1.6"/><circle class="pl-bloom" cx="172" cy="281" r="2.7"/><circle class="pl-bloom" cx="276" cy="413" r="2.6"/><circle class="pl-bloom" cx="210" cy="407" r="1.7"/><circle class="pl-bloom" cx="265" cy="450" r="3.3"/><circle class="pl-bloom" cx="246" cy="291" r="2.4"/><circle class="pl-bloom" cx="210" cy="191" r="2.1"/><circle class="pl-bloom" cx="158" cy="279" r="1.8"/><circle class="pl-bloom" cx="181" cy="328" r="1.8"/><circle class="pl-bloom" cx="275" cy="347" r="1.9"/><circle class="pl-bloom" cx="258" cy="415" r="2.1"/><circle class="pl-bloom" cx="162" cy="198" r="3.1"/><circle class="pl-bloom" cx="194" cy="449" r="2.3"/><circle class="pl-bloom" cx="282" cy="480" r="3.2"/><circle class="pl-bloom" cx="250" cy="433" r="2.1"/><circle class="pl-bloom" cx="191" cy="276" r="1.7"/><circle class="pl-bloom" cx="141" cy="414" r="3.5"/><path class="pl-plum-deep" d="M294 100 C 262 200, 258 400, 292 562 C 276 400, 280 200, 294 100 Z"/><path class="pl-stone" d="M298 100 C 294 62, 278 32, 252 8 L 241 17 C 264 38, 277 66, 281 102 Z"/><path class="pl-leaf" d="M262 36 C 220 -14, 150 -34, 92 -12 C 128 42, 200 62, 262 36 Z"/><path class="pl-leaf-deep" d="M262 36 C 204 22, 148 6, 92 -12 C 128 42, 200 62, 262 36 Z"/><path class="pl-leaf-deep" d="M270 46 C 304 4, 356 -14, 398 -2 C 374 42, 324 64, 270 46 Z"/><path class="pl-leaf" d="M270 46 C 316 34, 360 16, 398 -2 C 374 42, 324 64, 270 46 Z"/></g></svg>
+  </div>
+  <div class="words">
+    <h1>Baby by <em>age</em></h1>
+    <p class="age" id="age">Add the birth date to open on the right age.</p>
+    <label class="bd" for="birth">Birth date
+      <input type="date" id="birth">
+    </label>
+  </div>
+</header>
+
+<nav class="stages" id="stages" aria-label="Age"></nav>
+
+<main>
+  <div class="find"><input type="search" id="q" placeholder="Quick question: water, honey, words, peanut…" aria-label="Search all ages"></div>
+  <div class="hits" id="hits" aria-live="polite"></div>
+
+  <section id="daily">
+    <h2>Every <em>day</em></h2>
+    <p class="sub">Tick them off. The list resets each morning.</p>
+    <div class="prog"><i id="bar" style="width:0"></i></div>
+    <div class="progt" id="progt"></div>
+    <ul id="dl"></ul>
+  </section>
+
+  <section id="avoid">
+    <h2>Avoid</h2>
+    <p class="sub">What not to give or do at this age, and why.</p>
+    <ul id="al"></ul>
+  </section>
+
+  <section id="miles">
+    <h2>What baby can do</h2>
+    <p class="sub" id="msub"></p>
+    <ul id="ml"></ul>
+  </section>
+
+  <section id="food">
+    <h2>Food and drink</h2>
+    <ul id="fl"></ul>
+    <div class="check" id="ck"></div>
+  </section>
+
+  <section id="vax">
+    <h2>Vaccines in Germany</h2>
+    <p class="sub">STIKO 2026 schedule. Given at the pediatrician's, usually alongside the U-checkups, and covered by health insurance. Bring the yellow Impfpass every time.</p>
+    <ul id="vl"></ul>
+  </section>
+
+  <section id="watch">
+    <h2>Keep an eye on</h2>
+    <p class="sub">Body checks and things that are easy to miss.</p>
+    <ul id="wl"></ul>
+  </section>
+
+  <section id="safe">
+    <h2>Safety</h2>
+    <ul id="sl"></ul>
+  </section>
+
+  <section id="you" hidden>
+    <h2>For you</h2>
+    <p class="sub">Parents, health and paperwork.</p>
+    <ul id="yl"></ul>
+  </section>
+
+  <section id="ahead">
+    <h2>Think ahead</h2>
+    <p class="sub">Get ready now for what comes next.</p>
+    <ul id="hl"></ul>
+  </section>
+
+  <div class="sos">
+    <h2>Call a doctor <em>now</em> if</h2>
+    <div class="nums">
+      <div><span class="num">112</span><br>Emergency</div>
+      <div><span class="num">116 117</span><br>On-call doctor (Germany)</div>
+    </div>
+    <ul>
+      <li>Under 3 months with a temperature of 38.0 °C or more.</li>
+      <li>Breathing hard or fast, blue or grey lips, a seizure, or baby is very hard to wake: call 112.</li>
+      <li>Far fewer wet diapers, refuses to drink, or keeps vomiting.</li>
+      <li>Baby loses a skill they already had, such as words, sitting or babbling. Raise it with your pediatrician soon.</li>
+    </ul>
+  </div>
+
+  <footer>
+    A short, curated guide, not medical advice. Every baby develops at their own pace; your pediatrician knows yours.
+    Based on <a href="https://www.cdc.gov/act-early/milestones/">CDC milestones</a>, <a href="https://www.healthychildren.org/">AAP (HealthyChildren.org)</a>, <a href="https://www.who.int/health-topics/infant-nutrition">WHO</a>, <a href="https://www.gesund-ins-leben.de/">Netzwerk Gesund ins Leben</a> the <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen-der-STIKO/Empfehlungen/empfehlungen-node.html">STIKO recommendations</a> and the <a href="https://www.g-ba.de/themen/methodenbewertung/ambulant/frueherkennung-krankheiten/kinder/">G-BA U-checkups</a>.
+  </footer>
+</main>
+</div>
+
+<script>
+{
+const S=[
+{id:"0-3",label:"0-3 months",from:0,to:3,
+daily:[
+["Tummy time","Awake and watched, on a firm surface. Start with 1 to 3 minutes a few times a day and build to about 15 to 30 minutes in total by 7 weeks."],
+["Baby massage","A few calm minutes with a plain plant oil, for example after the bath. Optional, but good for bonding and sleep."],
+["Feed on demand","Usually 8 to 12 feeds in 24 hours, breast milk or infant formula only."],
+["Vitamin D drops","Every day, usually combined with fluoride in Germany. Your pediatrician prescribes them."],
+["Skin-to-skin time","Baby on your bare chest. Calms both of you."],
+["Talk, sing, look","Face to face, about 20 to 30 cm away. That is how far a newborn sees clearly."],
+["Sleep on the back","In their own crib, in your room, with nothing else in it."]],
+avoid:[
+["Water, tea or juice","Milk covers all the fluid a baby needs, even in summer. Water can upset their salt balance."],
+["Honey, even a taste","Can carry botulism spores. Not before the first birthday."],
+["Cereal or food in the bottle","The gut is not ready, and it raises the choking risk."],
+["Tummy or side sleeping","Always back to sleep. No pillow, duvet, bumper or soft toys in the crib."],
+["Shaking","Never, not even in play. It can cause brain injury."],
+["Smoke","No smoking in the home or car, and change clothes after smoking."],
+["Overheating","No hat indoors, a sleeping bag instead of a duvet, about 16 to 20 °C in the bedroom."],
+["Medicine without asking","No aspirin, and no dose without your pediatrician's go-ahead."]],
+miles:[["Calms down when spoken to or picked up"],["Looks at your face"],["Smiles when you talk or smile at them"],["Makes sounds other than crying, such as cooing"],["Holds the head up during tummy time"],["Opens the hands briefly"]],mby:"2 months",
+food:[["Breast milk or infant formula only","Nothing else is needed until about 6 months."],["Watch the diapers","About 5 to 6 wet diapers a day after the first week means baby drinks enough."]],
+check:"<b>Checkups:</b> U2 (day 3-10), U3 (week 4-5), U4 (month 3-4)."},
+
+{id:"3-6",label:"3-6 months",from:3,to:6,
+daily:[
+["Tummy time and floor play","Several times a day on a blanket. Put a toy just out of reach to encourage reaching and rolling."],
+["Baby massage","Still welcome, especially as part of the bedtime routine."],
+["Read and chat","Name things and answer their babbles, like a conversation."],
+["Vitamin D drops","Every day."],
+["Feed on demand","Breast milk or formula. Feeds get fewer and bigger."],
+["Sleep on the back","If baby rolls over on their own and can roll both ways, you can leave them."]],
+avoid:[
+["Water and juice","Still not needed before 6 months."],
+["Honey","Not before 12 months."],
+["Solid food too early","Not before the start of the 5th month, and only once baby shows the signs of readiness."],
+["Baby walkers","They cause falls and injuries and do not help walking."],
+["Screens","None, except video calls with family."],
+["Leaving baby on a high surface","Rolling starts suddenly. Keep one hand on baby on the changing table."],
+["Small objects in reach","Everything goes in the mouth now."]],
+miles:[["Laughs"],["Rolls from tummy to back"],["Reaches for a toy and grabs it"],["Takes turns making sounds with you"],["Leans on the hands when sitting with support"],["Holds the head steady without support"]],mby:"6 months",
+food:[["Milk is still the whole menu","Exclusive breast milk or formula until around 6 months is the WHO advice."],["Signs baby is ready for food","Sits with support and holds the head steady, watches you eat and opens the mouth, no longer pushes the spoon out with the tongue."],["When to start","In Germany, between the start of the 5th and the start of the 7th month, as soon as baby is ready."]],
+check:"<b>Checkups:</b> U4 (month 3-4), U5 (month 6-7)."},
+
+{id:"6-9",label:"6-9 months",from:6,to:9,
+daily:[
+["Solid food","Start with one meal a day and slowly build up to three."],
+["Water from an open cup","A few sips with meals. Breast milk or formula is still the main drink."],
+["Floor time","Sitting, crawling, reaching. Lots of space and few rules on a safe floor."],
+["Books and peekaboo","Short picture books, naming, peekaboo games."],
+["Brush the first teeth","Twice a day with a rice-grain amount of fluoride toothpaste."],
+["Vitamin D drops","Every day."]],
+avoid:[
+["Honey","Not before 12 months."],
+["Cow's milk as a drink","Fine in cooking, not as the main drink before 12 months."],
+["Salt, sugar and sweet drinks","No added salt or sugar, no juice or squash."],
+["Choking foods","Whole nuts, whole grapes, popcorn, raw hard apple or carrot. Cut round food lengthways."],
+["Raw egg, meat, fish and raw milk","Cook everything through."],
+["Alone in the bath","Not even for a few seconds."],
+["Rice drinks and plant milks","Not as a milk replacement."]],
+miles:[["Sits without support"],["Babbles chains like \"mamama\" or \"bababa\""],["Looks when you call their name"],["May be shy or clingy with strangers"],["Moves a toy from one hand to the other"],["Lifts the arms to be picked up"]],mby:"9 months",
+food:[["Iron first","Pureed vegetables with a little meat, or iron-fortified cereal. Then fruit and cereal-milk meals."],["Allergen foods early","Well-cooked egg and thinned smooth peanut butter can come early and should stay in the diet. Ask your pediatrician first if baby has severe eczema."],["Soft textures","From smooth puree to mashed and soft finger foods."]],
+check:"<b>Checkups:</b> U5 (month 6-7). Good time to baby-proof sockets, stairs, cupboards and cables."},
+
+{id:"9-12",label:"9-12 months",from:9,to:12,
+daily:[
+["Three meals, one or two snacks","Family food, mashed or cut small, eaten together."],
+["Self-feeding","Let baby use fingers and a spoon. Mess is learning."],
+["Name everything","Point and name, read every day, sing with gestures."],
+["Standing and cruising","Low furniture to pull up on and walk along."],
+["Brush teeth twice","Rice-grain amount of fluoride toothpaste."]],
+avoid:[
+["Honey","Wait until the first birthday."],
+["Cow's milk as the main drink","Still breast milk or formula until 12 months."],
+["Bottle in bed","Milk around the teeth overnight causes decay."],
+["Stairs and windows","Stair gates, window locks, hot drinks out of reach."],
+["Button batteries and small parts","A swallowed button battery is an emergency. Call 112."],
+["Screens","Still none, except video calls."]],
+miles:[["Waves bye-bye"],["Calls a parent \"mama\", \"dada\" or another special name"],["Understands \"no\""],["Pulls up to stand"],["Walks holding on to furniture"],["Picks up small things with thumb and finger"]],mby:"12 months",
+food:[["Family meals","Same food as you, without salt and with soft textures."],["Water as the drink","From an open cup with meals and in between."]],
+check:"<b>Checkups:</b> U6 (month 10-12)."},
+
+{id:"12-18",label:"12-18 months",from:12,to:18,
+daily:[
+["Family meals","Three meals and two snacks at the table together."],
+["Water as the main drink","Cow's milk is fine now, up to about 2 cups (about 500 ml) a day so there is room for food."],
+["Outdoor play","Walking, climbing, sandpit. At least a few hours of active play spread over the day."],
+["Read and talk","Simple instructions, name feelings, let them point to pictures."],
+["Brush teeth twice","With fluoride toothpaste."]],
+avoid:[
+["Whole nuts, popcorn, hard sweets","Choking risk until about 4 to 5 years."],
+["Juice and sweet drinks","Water and milk only."],
+["Screens","Avoid before 18 months, except video calls."],
+["Forward-facing car seat","Keep rear-facing as long as the seat allows."],
+["Low-fat milk products","Toddlers need the fat."]],
+miles:[["Walks without holding on"],["Tries to say three or more words besides \"mama\" and \"dada\""],["Follows a one-step instruction without gestures, like \"give me the toy\""],["Scribbles"],["Copies you doing chores"],["Points to show you something interesting"]],mby:"18 months",
+food:[["Like the family","Soft, small pieces, little salt and sugar."],["Picky eating is normal","Keep offering. It can take 10 to 15 tries before a new food is accepted."]],
+check:"<b>Checkups:</b> next is U7 at 21-24 months."},
+
+{id:"18-24",label:"18-24 months",from:18,to:24,
+daily:[
+["Talk in short sentences","Expand their words: \"car\" becomes \"yes, a red car\"."],
+["Read every day","Let them point and name pictures."],
+["Run, climb, kick a ball","Active play outdoors every day."],
+["Spoon and cup","Let them eat with a spoon and drink from an open cup."],
+["Brush teeth twice","With fluoride toothpaste."]],
+avoid:[
+["Screens alone","If any, short, good quality and watched together."],
+["Choking foods","Whole nuts, popcorn, hard sweets, whole grapes."],
+["The bottle","Move from bottle to cup."],
+["Smacking","It harms and does not teach. Calm limits and routines work better."]],
+miles:[["Says at least two words together, like \"more milk\""],["Points to things in a book when you ask"],["Kicks a ball"],["Runs"],["Eats with a spoon"],["Notices when others are hurt or upset"]],mby:"24 months",
+food:[["Three meals, two snacks","Same food as the family."]],
+check:"<b>Checkups:</b> U7 (month 21-24)."},
+
+{id:"24-36",label:"2-3 years",from:24,to:36,
+daily:[
+["Conversations","Ask open questions and wait for the answer."],
+["Play with other children","Playground, toddler groups, nursery."],
+["Under 1 hour of screens","Less is better, and together when you can."],
+["Potty when ready","Most children are ready between 2 and 3 years. Follow their signals."],
+["Brush teeth twice","Ask your dentist how much toothpaste to use."]],
+avoid:[
+["Whole nuts and hard sweets","Choking risk until about 4 to 5 years."],
+["Sweet drinks","Water and milk."],
+["More than 1 hour of screens a day","It crowds out talking and play."]],
+miles:[["Talks with you in a conversation, at least two back-and-forths"],["Says their first name when asked"],["Uses words like \"I\", \"me\" and \"we\""],["Says about 50 words or more"],["Draws a circle when you show them how"],["Jumps off the ground with both feet"]],mby:"3 years",
+food:[["Family food","Regular meals and planned snacks, not grazing."]],
+check:"<b>Checkups:</b> U7a (month 34-36)."}];
+
+const EX={
+"0-3":{
+watch:[
+["Head shape","Soft skulls flatten easily. Each night lay baby with the head at the other end of the crib, so they turn the other way to look at the room. Switch the arm you carry and feed in, and give plenty of tummy time. A flat spot, or a head that always turns to one side, is worth showing your pediatrician early: physiotherapy works best before 6 months."],
+["Hips","Hips are checked by ultrasound at the U3. Carry and swaddle so the legs can bend up and fall apart, like a frog, never pressed straight together."],
+["Yellow skin and stool color","Some yellow skin in the first week is common. If it lasts beyond two weeks, or the poo is pale, grey or white, see the doctor the same day. The U-booklet has a stool color card."],
+["Umbilical cord","Keep it clean and dry; it falls off in 1 to 3 weeks. Redness spreading round it, a bad smell or pus: see the doctor."],
+["Soft spot (fontanelle)","Sunken can mean too little fluid. Bulging while baby is calm and upright needs a doctor right away."],
+["Vomiting","Small spit-ups are normal. Forceful, projectile vomiting after every feed, especially at 2 to 8 weeks, needs a doctor."],
+["Nails","They grow fast and scratch. File or trim them while baby sleeps."],
+["Crying","Crying peaks at around 6 weeks. If you reach your limit, put baby down safely in the crib and step out for a few minutes."]],
+safe:[
+["Car seat","Rear-facing infant seat from the first ride home, never in front of an active airbag."],
+["Bath water","About 37 °C. Test with your elbow or a thermometer, and run the cold water first."],
+["Hot drinks","Never drink hot tea or coffee while holding the baby."],
+["Smoke alarms","One in the baby's room and on every floor."]],
+you:[
+["Baby blues or more","Tearful days in the first two weeks are common. Low mood, anxiety or numbness that lasts longer is treatable: talk to your midwife or doctor. This affects fathers too."],
+["Midwife visits","In Germany, midwife (Hebamme) home visits are covered by health insurance for the first 12 weeks, and more on request."],
+["Paperwork","Register the birth at the Standesamt within a week. Then the health insurance, Kindergeld and Elterngeld. Elterngeld is paid back only 3 months before the application, so apply early."],
+["Sleep and help","Sleep when baby sleeps when you can, and say yes to offers of food and help."]],
+ahead:[
+["Kita place","If you will need childcare, register now. Waiting lists are long in many towns."],
+["Rolling is coming","From about 3 to 4 months, never leave baby on a sofa, bed or changing table."],
+["U4 and vaccinations","Book the U4 (month 3 to 4) and the vaccination appointments."]]},
+"3-6":{
+watch:[
+["Head shape","Keep switching sides in the crib and plenty of tummy time. A flat spot that is not improving: ask about physiotherapy now, while the skull is still growing fast."],
+["Eyes","Occasional crossed eyes are normal until about 4 months. After that, or if one eye turns all the time, have it checked."],
+["Hearing","Baby should turn toward voices and startle at loud noises. If not, mention it."],
+["Drooling and chewing","Often starts now; the first teeth may follow from about 6 months."],
+["Sun","Keep baby out of direct sun in the first year: shade, a hat and light clothes."]],
+safe:[
+["Cords and strings","Blind cords, dummy chains and necklaces out of reach and never round the neck."],
+["Toys","Bigger than a toilet-roll tube, no small parts or loose batteries."],
+["Bouncers and car seats","Only on the floor, never on a table or counter."]],
+you:[
+["Back to work planning","Decide on parental leave splits and childcare start dates."]],
+ahead:[
+["High chair and spoons","Food starts around 6 months."],
+["Baby-proof before crawling","Socket covers, cupboard locks, cleaning products up high, cables away."],
+["Teeth","A soft baby toothbrush and fluoride toothpaste for the first tooth."],
+["U5","Book the U5 (month 6 to 7)."]]},
+"6-9":{
+watch:[
+["First teeth","Usually from 6 to 10 months. Gums can be sore; a cool teething ring helps. Teething does not cause high fever."],
+["First dentist visit","In Germany, dental checkups are covered from 6 months. Go once the first tooth appears."],
+["Constipation with new food","Hard poo is common when food starts. Offer water with meals and vegetables, pear or plum."],
+["Stranger anxiety","Normal, and a sign of a strong bond."]],
+safe:[
+["Poison numbers","Save your state's Giftnotruf (poison centre) number in your phone."],
+["Cleaning products and medicines","Locked or high up, never decanted into drink bottles."],
+["Furniture","Anchor shelves and dressers to the wall."],
+["Water","Buckets, ponds and paddling pools: baby can drown in a few centimeters of water."],
+["Houseplants","Move poisonous plants out of reach."]],
+you:[
+["Settling-in for Kita","The Eingewöhnung usually takes 2 to 4 weeks. Plan it into your return to work."]],
+ahead:[
+["Stair gates","Before baby pulls up and starts climbing."],
+["Shoes can wait","Barefoot is best indoors; shoes only once baby walks outside."],
+["U6","Book the U6 (month 10 to 12)."]]},
+"9-12":{
+watch:[
+["Separation anxiety","Crying when you leave is normal now. Short, confident goodbyes help."],
+["Night waking","Common again at this age, often around new skills."],
+["Feet","Flat-looking feet are normal; the arch forms later."]],
+safe:[
+["Kitchen","Pan handles turned inward, use the back hob, no tablecloths baby can pull."],
+["Windows and balconies","Window locks, nothing to climb near windows."],
+["Magnets","Swallowed magnets are an emergency, just like button batteries."]],
+you:[],
+ahead:[
+["One-year vaccinations","MMR and chickenpox are due around the first birthday."],
+["Switch to cups","Plan to drop the bottle by about 18 months."],
+["First shoes","Once baby walks outdoors, get feet measured."]]},
+"12-18":{
+watch:[
+["Bow legs","Normal until about 2 years. Ask if it is one-sided or getting worse."],
+["Tantrums","Normal from now. Stay calm, name the feeling, keep the limit."],
+["Sleep","About 11 to 14 hours in 24, usually moving to one nap."],
+["Dentist","Checkups twice a year."]],
+safe:[
+["Silent drowning","Toddlers drown quietly in shallow water. Stay within arm's reach at baths and pools."],
+["Medicines and handbags","Visitors' handbags often hold pills. Keep them up high."],
+["Parking spaces","Hold hands; small children are invisible behind cars."]],
+you:[],
+ahead:[
+["U7","Book the U7 (month 21 to 24)."],
+["Potty readiness","Signs to look for: dry for 2 hours, interest in the toilet, says when the diaper is full."]]},
+"18-24":{
+watch:[
+["Speech","Fewer than about 50 words at 2 years, or no two-word phrases: ask your pediatrician about a speech and hearing check. Early help works best."],
+["Picky eating","Normal. Offer, don't force; keep mealtimes calm."],
+["Eyes","Squinting, tilting the head or covering one eye: get vision checked."]],
+safe:[
+["Climbing","Anchored furniture, window locks, nothing to climb under windows."],
+["Bath","Still never alone in the bath."]],
+you:[],
+ahead:[
+["Kindergarten","Many children change from daycare to kindergarten at 3; check registration dates."],
+["U7a","Book the U7a (month 34 to 36)."]]},
+"24-36":{
+watch:[
+["Stuttering","Short phases while speech grows fast are common. Lasting over 6 months, or with strain: get a speech check."],
+["Night fears","Nightmares and fear of the dark begin. Comfort, routine and a night light help."],
+["Vision","Checked at the U7a."]],
+safe:[
+["Bike and scooter","Helmet every time."],
+["Road","Hold hands near traffic; toddlers dart without warning."],
+["Car seat","Keep the right group and harness size for weight and height."]],
+you:[],
+ahead:[
+["U8","At about 46 to 48 months."],
+["Kindergarten start","Plan the settling-in time."]]}};
+const VX={
+"0-3":[
+["RSV antibody (nirsevimab or clesrovimab)","One injection that protects against RSV through the first winter. Born October to March: as soon as possible after birth. Born April to September: in the autumn before the first RSV season, usually September to November. Strictly an antibody, not a vaccine."],
+["Rotavirus, from 6 weeks","Oral drops, no needle. The first dose must be given by 12 weeks at the latest."],
+["At 2 months","6-in-1 (diphtheria, tetanus, whooping cough, polio, Hib, hepatitis B), pneumococcal and meningococcal B. Plus the next rotavirus dose."],
+["Premature babies","Get an extra 6-in-1 and pneumococcal dose at 3 months."]],
+"3-6":[
+["At 3 to 4 months","Rotavirus again; depending on the vaccine, 2 or 3 doses in total, all done by 24 or 32 weeks."],
+["At 4 months","Second dose of 6-in-1, pneumococcal and meningococcal B."]],
+"6-9":[
+["No routine shots now","A good time to catch up on anything missed. Babies born April to September get the RSV antibody in the autumn if they haven't had it."]],
+"9-12":[
+["At 11 months","Third 6-in-1 and pneumococcal dose, which completes the basic series. First measles, mumps, rubella (MMR) and chickenpox dose, usually as two separate injections the first time."],
+["Measles and Kita","By law, a child in Kita needs proof of one measles vaccination from age 1 and two from age 2."]],
+"12-18":[
+["At 12 months","Third meningococcal B dose."],
+["At 15 months","Second MMR and chickenpox dose, often as one combined MMRV injection."]],
+"18-24":[
+["Check the vaccination booklet","All basic vaccinations should be finished by 23 months. Bring the Impfpass to the U7 so missed doses can be caught up."]],
+"24-36":[
+["No routine shots now","Next boosters (tetanus, diphtheria, whooping cough) are at 5 to 6 years. Children with chronic illnesses may need a yearly flu shot."]]};
+S.forEach(s=>{Object.assign(s,EX[s.id]);s.vax=VX[s.id]});
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let st={birth:"",stage:"",done:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem("babyByAge.v1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("babyByAge.v1",JSON.stringify(st))}catch(e){}};
+
+function months(b){
+  if(!b)return null;const [y,m,d]=b.split("-").map(Number);const n=new Date();
+  let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)mo--;
+  const days=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(y,m-1,d))/864e5);
+  return {mo,days};
+}
+function ageText(a){
+  if(a.days<0)return "Due soon. Here is what the first months look like.";
+  if(a.days<14)return "<b>"+a.days+" day"+(a.days==1?"":"s")+"</b> old";
+  if(a.mo<3)return "<b>"+Math.floor(a.days/7)+" weeks</b> old";
+  if(a.mo<24)return "<b>"+a.mo+" months</b> old";
+  return "<b>"+Math.floor(a.mo/12)+" years, "+(a.mo%12)+" months</b> old";
+}
+function stageFor(a){if(!a||a.days<0)return S[0];return S.find(s=>a.mo>=s.from&&a.mo<s.to)||S[S.length-1]}
+
+function render(){
+  const a=months(st.birth);const cur=a?stageFor(a):null;
+  $("age").innerHTML=a?ageText(a):"Add the birth date to open on the right age.";
+  const s=S.find(x=>x.id==st.stage)||cur||S[0];
+  $("stages").innerHTML=S.map(x=>`<button type="button" data-s="${x.id}" aria-pressed="${x===s}">${x.label}${cur===x?'<span class="now">now</span>':""}</button>`).join("");
+  const t=today();if(st.done.day!==t)st.done={day:t};
+  const dn=st.done[s.id]||[];
+  $("dl").innerHTML=s.daily.map((d,i)=>`<li class="chkrow"><input class="chk" type="checkbox" id="d-${s.id}-${i}" data-i="${i}" ${dn.includes(i)?"checked":""}><label for="d-${s.id}-${i}"><b>${d[0]}</b><span class="d">${d[1]}</span></label></li>`).join("");
+  prog(s);
+  $("al").innerHTML=s.avoid.map(d=>`<li><span class="s alert" aria-hidden="true"></span><div><b>${d[0]}</b><span class="d">${d[1]}</span></div></li>`).join("");
+  $("msub").textContent="Most babies can do these by "+s.mby+" (CDC). If several are missing, mention it at the next checkup.";
+  $("ml").innerHTML=s.miles.map(d=>`<li><span class="s ok" aria-hidden="true"></span><div><b>${d[0]}</b></div></li>`).join("");
+  $("fl").innerHTML=s.food.map(d=>`<li><span class="s none" aria-hidden="true"></span><div><b>${d[0]}</b>${d[1]?`<span class="d">${d[1]}</span>`:""}</div></li>`).join("");
+  $("ck").innerHTML=s.check;
+  const L=(a,c,g)=>a.map(d=>`<li><span class="${c}" aria-hidden="true">${g}</span><div><b>${d[0]}</b>${d[1]?`<span class="d">${d[1]}</span>`:""}</div></li>`).join("");
+  $("vl").innerHTML=L(s.vax,"s none","");
+  $("wl").innerHTML=L(s.watch,"s watch","");
+  $("sl").innerHTML=L(s.safe,"s alert","");
+  $("yl").innerHTML=L(s.you,"s none","");$("you").hidden=!s.you.length;
+  $("hl").innerHTML=L(s.ahead,"s ok","");
+  const b=$("stages").querySelector('[aria-pressed=true]');b&&b.scrollIntoView({block:"nearest",inline:"center"});
+}
+function prog(s){const n=(st.done[s.id]||[]).length;$("bar").style.width=(100*n/s.daily.length)+"%";$("progt").textContent=n==s.daily.length?"All done for today.":n+" of "+s.daily.length+" done today";}
+
+$("birth").value=st.birth||"";
+$("birth").addEventListener("change",e=>{st.birth=e.target.value;st.stage="";save();render()});
+$("stages").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.stage=b.dataset.s;save();render()});
+$("stages").addEventListener("keydown",e=>{if(e.key!="ArrowRight"&&e.key!="ArrowLeft")return;const i=S.findIndex(x=>x.id==(st.stage||$("stages").querySelector('[aria-pressed=true]').dataset.s));const j=Math.max(0,Math.min(S.length-1,i+(e.key=="ArrowRight"?1:-1)));st.stage=S[j].id;save();render();$("stages").querySelector('[aria-pressed=true]').focus()});
+$("dl").addEventListener("change",e=>{const s=S.find(x=>x.id==st.stage)||stageFor(months(st.birth))||S[0];const i=+e.target.dataset.i;let a=st.done[s.id]||[];a=e.target.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);st.done[s.id]=a;save();prog(s)});
+
+const all=S.flatMap(s=>[...s.daily.map(d=>["Every day",s,d]),...s.avoid.map(d=>["Avoid",s,d]),...s.miles.map(d=>["Can do",s,d]),...s.food.map(d=>["Food",s,d]),...s.vax.map(d=>["Vaccines",s,d]),...s.watch.map(d=>["Keep an eye on",s,d]),...s.safe.map(d=>["Safety",s,d]),...s.you.map(d=>["For you",s,d]),...s.ahead.map(d=>["Think ahead",s,d])]);
+$("q").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(q.length<2){$("hits").innerHTML="";return}
+  const r=all.filter(([k,s,d])=>(d.join(" ")).toLowerCase().includes(q)).slice(0,12);
+  $("hits").innerHTML=r.length?r.map(([k,s,d])=>`<div class="hit"><small>${s.label} · ${k}</small><b>${d[0]}</b>${d[1]?". "+d[1]:""}</div>`).join(""):`<div class="hit">Nothing on “${esc(q)}” yet.</div>`;
+});
+
+addEventListener("claude:export",e=>e.detail.setRows("#dl",all.map(([k,s,d])=>({Age:s.label,Section:k,Item:d[0],Details:d[1]||""}))));
+render();
+}
+</script>
+</body>
+</html>
