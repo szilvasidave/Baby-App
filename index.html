@@ -473,7 +473,7 @@ S.forEach(s=>{Object.assign(s,EX[s.id]);s.vax=VX[s.id]});
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let st={birth:"",stage:"",done:{}};
+let st={birth:"",stage:"",done:{},q:"",y:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem("babyByAge.v1")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("babyByAge.v1",JSON.stringify(st))}catch(e){}};
 
@@ -512,7 +512,7 @@ function render(){
   $("sl").innerHTML=L(s.safe,"s alert","");
   $("yl").innerHTML=L(s.you,"s none","");$("you").hidden=!s.you.length;
   $("hl").innerHTML=L(s.ahead,"s ok","");
-  const b=$("stages").querySelector('[aria-pressed=true]');b&&b.scrollIntoView({block:"nearest",inline:"center"});
+  const b=$("stages").querySelector('[aria-pressed=true]'),n=$("stages");if(b)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;
 }
 function prog(s){const n=(st.done[s.id]||[]).length;$("bar").style.width=(100*n/s.daily.length)+"%";$("progt").textContent=n==s.daily.length?"All done for today.":n+" of "+s.daily.length+" done today";}
 
@@ -523,15 +523,29 @@ $("stages").addEventListener("keydown",e=>{if(e.key!="ArrowRight"&&e.key!="Arrow
 $("dl").addEventListener("change",e=>{const s=S.find(x=>x.id==st.stage)||stageFor(months(st.birth))||S[0];const i=+e.target.dataset.i;let a=st.done[s.id]||[];a=e.target.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);st.done[s.id]=a;save();prog(s)});
 
 const all=S.flatMap(s=>[...s.daily.map(d=>["Every day",s,d]),...s.avoid.map(d=>["Avoid",s,d]),...s.miles.map(d=>["Can do",s,d]),...s.food.map(d=>["Food",s,d]),...s.vax.map(d=>["Vaccines",s,d]),...s.watch.map(d=>["Keep an eye on",s,d]),...s.safe.map(d=>["Safety",s,d]),...s.you.map(d=>["For you",s,d]),...s.ahead.map(d=>["Think ahead",s,d])]);
-$("q").addEventListener("input",e=>{
-  const q=e.target.value.trim().toLowerCase();
+function search(){
+  const q=$("q").value.trim().toLowerCase();
   if(q.length<2){$("hits").innerHTML="";return}
   const r=all.filter(([k,s,d])=>(d.join(" ")).toLowerCase().includes(q)).slice(0,12);
   $("hits").innerHTML=r.length?r.map(([k,s,d])=>`<div class="hit"><small>${s.label} · ${k}</small><b>${d[0]}</b>${d[1]?". "+d[1]:""}</div>`).join(""):`<div class="hit">Nothing on “${esc(q)}” yet.</div>`;
-});
+}
+$("q").addEventListener("input",()=>{st.q=$("q").value;save();search()});
 
 addEventListener("claude:export",e=>e.detail.setRows("#dl",all.map(([k,s,d])=>({Age:s.label,Section:k,Item:d[0],Details:d[1]||""}))));
 render();
+$("q").value=st.q||"";search();
+/* Remember where you were: scroll position, saved when you leave or scroll, restored on return */
+let tm;
+addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{st.y=Math.round(scrollY);save()},200)},{passive:true});
+const keep=()=>{st.y=Math.round(scrollY);save()};
+addEventListener("pagehide",keep);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")keep()});
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+const back=()=>{if(st.y)scrollTo(0,st.y)};
+requestAnimationFrame(back);
+addEventListener("load",back);
+document.fonts&&document.fonts.ready.then(back);
+addEventListener("pageshow",e=>{if(e.persisted){try{Object.assign(st,JSON.parse(localStorage.getItem("babyByAge.v1")||"{}"))}catch(x){}render()}});
 }
 </script>
 </body>
