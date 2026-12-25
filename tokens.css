@@ -1,0 +1,133 @@
+/* David Szilvasi · 1.1 */
+
+:root {
+  --ds-parchment: #F7F2E8;
+  --ds-travertine: #D9C6AC;
+  --ds-honey-glass: #D9994B;
+  --ds-sienna: #A54C30;
+  --ds-oxblood: #692D35;
+  --ds-olive: #505633;
+  --ds-juniper: #2F4540;
+  --ds-espresso: #2C221C;
+  --ds-szilva: #4B2946;
+  --ds-bloom: #D8C6DC;
+  --ds-font-display: "Cormorant Garamond", Georgia, serif;
+  --ds-font-body: "DM Sans", Arial, sans-serif;
+  --ds-space-4: 0.25rem;
+  --ds-space-8: 0.5rem;
+  --ds-space-12: 0.75rem;
+  --ds-space-16: 1rem;
+  --ds-space-24: 1.5rem;
+  --ds-space-32: 2rem;
+  --ds-space-48: 3rem;
+  --ds-space-64: 4rem;
+  --ds-space-96: 6rem;
+  --ds-space-128: 8rem;
+  --ds-radius-paper: 3px;
+  --ds-radius-input: 8px;
+  --ds-radius-panel: 18px;
+  --ds-radius-pill: 999px;
+  --ds-radius-pebble: 54% 46% 61% 39% / 39% 61% 39% 61%;
+  --ds-shadow-edge: 0 1px 2px #321B101C, inset 0 1px 0 #FFFBED42;
+  --ds-shadow-lift: 0 2px 4px #321B1017, 0 10px 24px -8px #321B1045;
+  --ds-shadow-float: 0 2px 5px #321B1026, 0 22px 54px -12px #25171257;
+  --ds-max: 90rem;
+  --ds-gutter: clamp(1.25rem, 6vw, 7rem);
+  --ds-gap: clamp(1rem, 2vw, 2rem);
+  --ds-section: clamp(4rem, 7vw, 8rem);
+  --ds-touch: 160ms;
+  --ds-ease-touch: cubic-bezier(.215,.61,.355,1);
+  --ds-gsap-touch: power2.out;
+  --ds-settle: 420ms;
+  --ds-ease-settle: cubic-bezier(.165,.84,.44,1);
+  --ds-gsap-settle: power3.out;
+  --ds-unfold: 800ms;
+  --ds-ease-unfold: cubic-bezier(.77,0,.175,1);
+  --ds-gsap-unfold: power3.inOut;
+  --ds-size-display: clamp(3rem, 8.5vw, 9.5rem);
+  --ds-line-display: 0.93;
+  --ds-track-display: -0.032em;
+  --ds-size-heading: clamp(2.75rem, 5vw, 5.5rem);
+  --ds-line-heading: 1.02;
+  --ds-track-heading: -0.03em;
+  --ds-size-title: clamp(2rem, 3vw, 3.25rem);
+  --ds-line-title: 1.08;
+  --ds-track-title: -0.02em;
+  --ds-size-lead: 1.125rem;
+  --ds-line-lead: 1.5;
+  --ds-track-lead: -0.01em;
+  --ds-size-body: 1rem;
+  --ds-line-body: 1.55;
+  --ds-track-body: 0em;
+  --ds-size-label: 0.875rem;
+  --ds-line-label: 1.4;
+  --ds-track-label: 0.01em;
+  --ds-size-caption: 0.8125rem;
+  --ds-line-caption: 1.4;
+  --ds-track-caption: 0.02em;
+}
+
+:root, [data-ds-theme="day"] {
+  color-scheme: light;
+  --ds-page: var(--ds-parchment);
+  --ds-panel: #FFFCF6;
+  --ds-inset: #EFE7DA;
+  --ds-ink: var(--ds-espresso);
+  --ds-muted: #6A5F52;
+  --ds-line: #D4C9B9;
+  --ds-outline: #887966;
+  --ds-accent: var(--ds-olive);
+  --ds-on-accent: var(--ds-parchment);
+  --ds-secondary: var(--ds-oxblood);
+  --ds-success: var(--ds-juniper);
+  --ds-error: var(--ds-sienna);
+  --ds-focus: var(--ds-szilva);
+  --ds-signature: var(--ds-szilva);
+}
+
+[data-ds-theme="night"] {
+  color-scheme: dark;
+  --ds-page: #211E19;
+  --ds-panel: #332E26;
+  --ds-inset: #2C271F;
+  --ds-ink: var(--ds-parchment);
+  --ds-muted: #C9BDAA;
+  --ds-line: #51493F;
+  --ds-outline: #A39886;
+  --ds-accent: #D3D7A7;
+  --ds-on-accent: var(--ds-espresso);
+  --ds-secondary: #E9B1A2;
+  --ds-success: #B3D0C2;
+  --ds-error: #FFB490;
+  --ds-focus: var(--ds-bloom);
+  --ds-signature: var(--ds-bloom);
+}
+
+.ds-display {
+  font: 400 var(--ds-size-display)/var(--ds-line-display) var(--ds-font-display);
+  letter-spacing: var(--ds-track-display);
+}
+.ds-heading {
+  font: 400 var(--ds-size-heading)/var(--ds-line-heading) var(--ds-font-display);
+  letter-spacing: var(--ds-track-heading);
+}
+.ds-title {
+  font: 400 var(--ds-size-title)/var(--ds-line-title) var(--ds-font-display);
+  letter-spacing: var(--ds-track-title);
+}
+.ds-lead {
+  font: 400 var(--ds-size-lead)/var(--ds-line-lead) var(--ds-font-body);
+  letter-spacing: var(--ds-track-lead);
+}
+.ds-body {
+  font: 400 var(--ds-size-body)/var(--ds-line-body) var(--ds-font-body);
+  letter-spacing: var(--ds-track-body);
+}
+.ds-label {
+  font: 400 var(--ds-size-label)/var(--ds-line-label) var(--ds-font-body);
+  letter-spacing: var(--ds-track-label);
+}
+.ds-caption {
+  font: 400 var(--ds-size-caption)/var(--ds-line-caption) var(--ds-font-body);
+  letter-spacing: var(--ds-track-caption);
+}

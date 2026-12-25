@@ -10,8 +10,14 @@ A short, curated phone guide for parents, from birth to 3 years. Enter the birth
 - Keep an eye on: body checks such as head shape, hips and jaundice
 - Safety, For you (parents and German paperwork) and Think ahead
 
-It is a single static page (`index.html`) served with GitHub Pages. The birth date and ticks are stored only in the browser (localStorage).
+It is a static page served with GitHub Pages, with no build step. The birth date and ticks are stored only in the browser (localStorage).
 
-Styled with the David Szilvasi design system (Damson and Bloom themes, Newsreader and Libre Franklin, both under the SIL Open Font License, see `fonts/`).
+- `content.js`: everything the guide says, by age stage. Edit text here.
+- `app.js`: age, checklist, search, theme and coming back to the same place
+- `app.css`: layout and the door post
+- `tokens.css`, `system.css`: David Szilvasi design system, Szilva edition 1.1
+- `fonts/`: Cormorant Garamond and DM Sans, both under the SIL Open Font License
+
+The pencil marks on the door post are typical lengths: the average of the WHO 50th percentiles for boys and girls.
 
 Not medical advice. Sources: CDC, AAP, WHO, Netzwerk Gesund ins Leben, STIKO and G-BA.
