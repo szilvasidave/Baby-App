@@ -1,0 +1,75 @@
+/* David Szilvasi · components / load tokens.css first */
+.ds-scope, .ds-scope * { box-sizing: border-box }
+.ds-scope {
+  color:var(--ds-ink); background:var(--ds-page);
+  font: 400 1rem/1.55 var(--ds-font-body);
+  -webkit-font-smoothing:antialiased;
+}
+.ds-scope :where(button, input, select, textarea) {font:inherit; color:inherit}
+.ds-scope :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-focus); outline-offset:4px;
+  box-shadow:0 0 0 4px var(--ds-page)
+}
+.ds-icon {width:1.2em; height:1.2em; display:block; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; fill:none; flex-shrink:0}
+.ds-scope .ds-button,.ds-scope .ds-tool {
+  border:1px solid transparent; background:var(--ds-accent);color:var(--ds-on-accent);
+  min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:0 1.5rem;font:400 .9375rem/1.25 var(--ds-font-body);
+  border-radius:var(--ds-radius-pill);box-shadow:var(--ds-shadow-edge);cursor:pointer;
+  transition:transform var(--ds-touch) var(--ds-ease-touch),background-color var(--ds-touch),box-shadow var(--ds-touch);
+  text-decoration:none; text-align:center;
+}
+.ds-scope .ds-button.secondary{border-color:var(--ds-outline);color:var(--ds-ink);background:transparent;box-shadow:none}
+.ds-scope .ds-button.quiet,.ds-scope .ds-tool{color:var(--ds-ink);background:transparent;box-shadow:none}
+.ds-scope .ds-tool{padding:0;min-height:44px;width:44px;font-size:1.125rem;flex-shrink:0}
+.ds-scope .ds-tool[aria-pressed=true]{color:var(--ds-secondary);background:var(--ds-inset)}
+.ds-scope .ds-button:disabled,.ds-scope .ds-tool:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
+@media(hover:hover){
+  .ds-scope .ds-button:enabled:hover,.ds-scope a.ds-button:hover{transform:translateY(-2px);box-shadow:var(--ds-shadow-lift)}
+  .ds-scope .ds-tool:hover,.ds-scope .ds-button.quiet:hover{background:color-mix(in srgb,var(--ds-ink) 8%,transparent);box-shadow:none}
+}
+.ds-scope .ds-button:enabled:active,.ds-scope .ds-tool:enabled:active{transform:scale(.97);box-shadow:none}
+.ds-scope .ds-field {display:grid;gap:var(--ds-space-8);font-size:.875rem;line-height:1.4;min-width:0}
+.ds-scope .ds-field :where(input,textarea,select){
+  min-width:0;display:block;width:100%;border:1px solid var(--ds-outline);border-radius:var(--ds-radius-input);
+  padding:.75rem 1rem;background:var(--ds-panel);color:var(--ds-ink);min-height:48px;font-size:1rem;
+}
+.ds-scope .ds-field :where(input,textarea)::placeholder{color:var(--ds-muted)}
+.ds-scope .ds-field textarea {resize:vertical}
+.ds-scope .ds-field select{appearance:none;padding-right:2.5rem}
+.ds-scope .ds-select{position:relative}
+.ds-select > svg{position:absolute;right:1rem;top:50%;transform:translateY(-50%);pointer-events:none}
+.ds-scope .ds-field [aria-invalid=true]{border-color:var(--ds-error)}
+.ds-scope .ds-error{color:var(--ds-error);font-size:.875rem}
+.ds-scope .ds-switch,.ds-scope .ds-check{min-height:44px;display:flex;align-items:center;gap:.75rem;font-size:.9375rem;cursor:pointer}
+.ds-scope .ds-switch input{
+  flex:0 0 auto;appearance:none;width:46px;height:26px;cursor:pointer;border:1px solid var(--ds-outline);border-radius:99px;background:var(--ds-inset);margin:0;padding:3px
+}
+.ds-switch input::before{content:"";display:block;width:18px;height:18px;background:var(--ds-muted);border-radius:50%;transition:transform var(--ds-touch) var(--ds-ease-touch)}
+.ds-scope .ds-switch input:checked{background:var(--ds-accent);border-color:var(--ds-accent)}
+.ds-switch input:checked::before{transform:translateX(20px);background:var(--ds-on-accent)}
+.ds-check input{width:20px;height:20px;margin:0;accent-color:var(--ds-accent)}
+.ds-segments{display:inline-flex;flex-wrap:wrap;background:var(--ds-inset);padding:4px;border-radius:26px;gap:2px;max-width:100%}
+.ds-scope .ds-segments button{flex:1 0 auto;background:transparent;border:0;color:var(--ds-muted);border-radius:26px;min-height:44px;padding:0 1rem;cursor:pointer;font-size:.875rem}
+.ds-segments button[aria-pressed=true]{background:var(--ds-panel);color:var(--ds-ink);box-shadow:var(--ds-shadow-edge)}
+.ds-segments button:hover{color:var(--ds-ink)}
+.ds-scope .ds-panel{border:1px solid var(--ds-line);border-radius:var(--ds-radius-panel);padding:var(--ds-space-32);background:var(--ds-panel);color:var(--ds-ink)}
+.ds-scope .ds-dialog{position:fixed;inset:0;width:min(34rem,calc(100% - 2rem));padding:clamp(1.5rem,4vw,2.5rem);max-height:88dvh;overflow:auto;box-shadow:var(--ds-shadow-float);border:none;margin:auto;overscroll-behavior:contain}
+.ds-dialog::backdrop{background:#1b130c80;backdrop-filter:blur(5px)}
+.ds-toast{
+  background:var(--ds-ink);color:var(--ds-page);position:fixed;inset:auto 0 2rem;z-index:101;margin:auto;
+  width:fit-content;max-width:90%;padding:.9rem 1.4rem;box-shadow:var(--ds-shadow-lift);border-radius:var(--ds-radius-pill);
+  font-size:.9375rem;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;
+}
+.ds-toast.is-visible{opacity:1;transform:none}
+.ds-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ds-gap)}
+.ds-width{width:min(calc(100% - 2 * var(--ds-gutter)),var(--ds-max));margin-inline:auto}
+/* Project-safe material surface: no specimen photograph or default image.
+   Set --ds-material-image only to a context-appropriate, intentionally selected texture. */
+.ds-scope .ds-surface{background-color:var(--ds-inset);background-image:var(--ds-material-image,none);background-size:cover;background-position:center;background-repeat:no-repeat;aspect-ratio:1}
+@media(max-width:60rem){.ds-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:42rem){.ds-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ds-scope .ds-panel{padding:1.25rem}}
+@media(prefers-reduced-motion:reduce){
+  .ds-scope *,.ds-scope *::before,.ds-scope *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active){.ds-scope .ds-switch input{appearance:auto}.ds-switch input::before{display:none}.ds-segments [aria-pressed=true]{outline:1px solid}}
