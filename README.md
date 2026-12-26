@@ -14,10 +14,11 @@ It is a static page served with GitHub Pages, with no build step. The birth date
 
 - `content.js`: everything the guide says, by age stage. Edit text here.
 - `app.js`: age, checklist, search, theme and coming back to the same place
-- `app.css`: layout and the door post
+- `app.css`: layout, the shelf scene and the measuring board
 - `tokens.css`, `system.css`: David Szilvasi design system, Szilva edition 1.1
+- `img/`: 3D renders made for this guide: a toy on the shelf for each age by day and by night, objects for the colored chapters, and the measuring board
 - `fonts/`: Cormorant Garamond and DM Sans, both under the SIL Open Font License
 
-The pencil marks on the door post are typical lengths: the average of the WHO 50th percentiles for boys and girls.
+The marks on the measuring board are typical lengths: the average of the WHO 50th percentiles for boys and girls.
 
 Not medical advice. Sources: CDC, AAP, WHO, Netzwerk Gesund ins Leben, STIKO and G-BA.
