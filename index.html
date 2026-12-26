@@ -7,10 +7,10 @@
 <meta name="description" content="A short guide for parents in Germany, from birth to three years: what your baby needs every day, what to avoid, what to feed, vaccines and checkups.">
 <meta name="theme-color" content="#F7F2E8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="system.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="fonts.css?v=5">
+<link rel="stylesheet" href="tokens.css?v=5">
+<link rel="stylesheet" href="system.css?v=5">
+<link rel="stylesheet" href="app.css?v=5">
 <script>
 /* Set the theme before the first paint: the saved choice, otherwise the phone's own setting */
 {let t;try{t=JSON.parse(localStorage.getItem("babyByAge.v1")||"{}").theme}catch(e){}
@@ -21,6 +21,7 @@ document.documentElement.dataset.dsTheme=t||(matchMedia("(prefers-color-scheme: 
 <a class="skip" href="#today">Skip to today's list</a>
 
 <header class="hero">
+  <div class="scene" id="scene" aria-hidden="true"></div>
   <div class="hero-text">
     <div class="mast">
       <span class="name">Baby by age</span>
@@ -29,34 +30,23 @@ document.documentElement.dataset.dsTheme=t||(matchMedia("(prefers-color-scheme: 
         <svg class="ds-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6M18 18l1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
       </button>
     </div>
-
-    <div class="age">
-      <h1 id="age"></h1>
-      <p class="ds-lead" id="line"></p>
-      <button class="ds-button" id="back" type="button" hidden></button>
-    </div>
-
-    <label class="ds-field birth" for="birth">Birth date
-      <input type="date" id="birth">
-    </label>
+    <h1 id="age"></h1>
+    <p class="ds-lead" id="line"></p>
+    <button class="ds-button" id="back" type="button" hidden></button>
   </div>
-
-  <figure class="jamb">
-    <div class="post" id="post" role="img"></div>
-    <figcaption class="ds-caption">Typical length in cm, averaged from the <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age">WHO medians</a> for boys and girls. Babies vary.</figcaption>
-  </figure>
 </header>
 
-<div class="pick">
-  <div>
+<div class="pick" id="pick">
+  <label class="ds-field birth" for="birth">Birth date
+    <input type="date" id="birth">
+  </label>
+  <div class="stages">
     <p class="ds-label" id="pick-label">Age in months</p>
     <div class="ds-segments" id="stages" role="group" aria-labelledby="pick-label"></div>
   </div>
-  <div class="find">
-    <label class="ds-field" for="q">Search every age
-      <input type="search" id="q" placeholder="Water, honey, peanut" autocomplete="off" enterkeyhint="search">
-    </label>
-  </div>
+  <label class="ds-field find" for="q">Search every age
+    <input type="search" id="q" placeholder="Water, honey" autocomplete="off" enterkeyhint="search">
+  </label>
   <div class="hits" id="hits" aria-live="polite"></div>
 </div>
 
@@ -84,12 +74,14 @@ document.documentElement.dataset.dsTheme=t||(matchMedia("(prefers-color-scheme: 
       <p class="ds-caption">The list clears itself each morning.</p>
     </section>
 
-    <section id="avoid">
+    <section id="avoid" class="tone oxblood">
+      <img class="thing" src="img/honey.webp" alt="" width="715" height="532">
       <h2>Avoid</h2>
       <ul class="rows no" id="avoid-list"></ul>
     </section>
 
-    <section id="food">
+    <section id="food" class="tone olive">
+      <img class="thing" src="img/pear.webp" alt="" width="721" height="551">
       <h2>Food and drink</h2>
       <ul class="rows" id="food-list"></ul>
     </section>
@@ -97,16 +89,23 @@ document.documentElement.dataset.dsTheme=t||(matchMedia("(prefers-color-scheme: 
     <section id="miles">
       <h2>What baby can do</h2>
       <p class="sub" id="miles-sub"></p>
-      <ul class="can" id="miles-list"></ul>
+      <div class="grow">
+        <ul class="can" id="miles-list"></ul>
+        <figure class="length">
+          <div class="rule" id="rule" role="img"></div>
+          <figcaption class="ds-caption">Typical length, averaged from the <a href="https://www.who.int/toolkits/child-growth-standards/standards/length-height-for-age">WHO medians</a> for boys and girls. Healthy babies vary by several centimeters.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section id="vax">
+    <section id="vax" class="tone juniper">
+      <img class="thing" src="img/booklet.webp" alt="" width="672" height="604">
       <h2>Checkups and vaccines</h2>
       <p class="sub">The German U-checkups and the STIKO 2026 schedule. Vaccines are given at the pediatrician's, usually alongside the checkups, and covered by health insurance. Bring the yellow Impfpass every time.</p>
       <ul class="plan" id="vax-list"></ul>
     </section>
 
-    <section id="watch">
+    <section id="watch" class="tone sand">
       <h2>Keep an eye on</h2>
       <p class="sub">Body checks and things that are easy to miss.</p>
       <ul class="rows" id="watch-list"></ul>
@@ -117,7 +116,8 @@ document.documentElement.dataset.dsTheme=t||(matchMedia("(prefers-color-scheme: 
       <ul class="rows" id="safe-list"></ul>
     </section>
 
-    <section id="you">
+    <section id="you" class="tone travertine">
+      <img class="thing" src="img/mug.webp" alt="" width="777" height="515">
       <h2>For you</h2>
       <p class="sub">Parents, health and paperwork.</p>
       <ul class="rows" id="you-list"></ul>
@@ -150,7 +150,7 @@ document.documentElement.dataset.dsTheme=t||(matchMedia("(prefers-color-scheme: 
   </main>
 </div>
 
-<script src="content.js"></script>
-<script src="app.js"></script>
+<script src="content.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

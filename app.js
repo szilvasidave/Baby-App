@@ -1,5 +1,6 @@
 {
 const KEY="babyByAge.v1";
+const root=document.documentElement;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -9,7 +10,7 @@ let st={birth:"",stage:"",done:{},q:"",y:0,theme:"",layout:0};
 const load=()=>{try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 load();
-if(st.layout!==2){st.y=0;st.layout=2}
+if(st.layout!==3){st.y=0;st.layout=3}
 
 /* ---------- Age ---------- */
 function age(b){
@@ -35,34 +36,45 @@ const stageFor=a=>!a||a.days<0?S[0]:S.find(s=>a.mo>=s.from&&a.mo<s.to)||S[S.leng
 const now=()=>{const a=age(st.birth);return a?stageFor(a):null};
 const shown=()=>S.find(s=>s.id===st.stage)||now()||S[0];
 
-/* ---------- The door post ----------
-   Length in cm by month: WHO 50th percentile, average of boys and girls. */
+/* ---------- The scene: one toy on the shelf for each stage, by daylight or lamplight ---------- */
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+function scene(){
+  const box=$("scene"),src=`img/${shown().id}-${root.dataset.dsTheme}.webp`,top=box.lastElementChild;
+  if(top&&top.dataset.src===src)return;
+  const i=new Image();i.alt="";i.dataset.src=src;i.src=src;i.decoding="async";
+  box.append(i);
+  const show=()=>{
+    if(i!==box.lastElementChild)return i.remove();
+    i.classList.add("in");
+    setTimeout(()=>{while(box.firstElementChild!==i&&i.isConnected)box.firstElementChild.remove()},still.matches?0:850);
+  };
+  (i.decode?i.decode():Promise.resolve()).then(show,show);
+}
+
+/* ---------- The measuring board ----------
+   Length in cm by month: WHO 50th percentile, average of boys and girls.
+   The board image is 11 units tall and its scale runs from 50 to 100 cm over the middle 9.5. */
 const LEN=[[0,49.5],[3,60.6],[6,66.7],[9,71.1],[12,74.9],[18,81.5],[24,87.1],[36,95.6]];
 const NAMES={0:"birth",3:"3 months",6:"6 months",9:"9 months",12:"1 year",18:"18 months",24:"2 years",36:"3 years"};
-const LINES=["M0 4.6C22 3 48 5.2 72 3.6S98 4.4 100 4","M0 3.4C18 5 40 3.2 66 4.6S94 3.4 100 4.2","M0 4C30 5.4 52 2.8 78 4.4S96 4 100 3.6"];
-const pct=cm=>(cm-46)/54*100;
+const pct=cm=>(.75+(cm-50)/50*9.5)/11*100;
 function lenAt(m){
   const i=LEN.findIndex(p=>p[0]>=m);
   if(i<1)return i===0?LEN[0][1]:LEN[LEN.length-1][1];
   const [a,x]=LEN[i-1],[b,y]=LEN[i];
   return x+(y-x)*(m-a)/(b-a);
 }
-const line=i=>`<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="${LINES[i%3]}"/></svg>`;
-function drawPost(){
-  const a=age(st.birth),s=shown(),p=$("post");
+function drawRule(){
+  const a=age(st.birth),s=shown(),p=$("rule");
   const m=a&&a.days>=0&&a.mo<36?Math.min(36,a.days/30.4375):null,cm=m===null?null:lenAt(m);
-  if(!p.firstChild)p.innerHTML='<div class="band"></div>'+LEN.map((l,i)=>`<div class="tick" data-m="${l[0]}" style="bottom:${pct(l[1])}%">${line(i)}<span><i>${NAMES[l[0]]}</i><span>${Math.round(l[1])}<u> cm</u></span></span></div>`).join("")+`<div class="tick now" style="bottom:${pct(LEN[0][1])}%">${line(1)}<span><i>now</i><b></b></span></div>`;
-  const band=p.querySelector(".band"),lo=pct(lenAt(s.from)),hi=pct(lenAt(s.to));
-  band.style.bottom=lo+"%";band.style.height=hi-lo+"%";
+  if(!p.firstChild)p.innerHTML='<img src="img/ruler.webp" alt="" width="440" height="2200" loading="lazy">'+LEN.map(l=>`<div class="tick" data-m="${l[0]}" style="bottom:${pct(l[1])}%"><i>${NAMES[l[0]]}</i> <span>${Math.round(l[1])} cm</span></div>`).join("")+`<div class="tick now" style="bottom:${pct(50)}%"><i>Now</i> <span></span></div>`;
   p.querySelectorAll(".tick[data-m]").forEach(t=>{
-    const k=+t.dataset.m,c=lenAt(k);
-    t.classList.toggle("todo",m!==null&&k>m);
-    /* the label for now sits above its line, so clear the marks it would cover */
-    t.style.visibility=cm!==null&&c-cm>-1.6&&c-cm<5?"hidden":"";
+    const k=+t.dataset.m;
+    t.classList.toggle("here",k>=s.from&&k<=s.to);
+    t.classList.toggle("covered",cm!==null&&Math.abs(lenAt(k)-cm)<3.6);
   });
   const n=p.querySelector(".now");n.hidden=cm===null;
-  if(cm!==null)requestAnimationFrame(()=>{n.style.bottom=pct(cm)+"%";n.querySelector("b").textContent="~"+Math.round(cm)});
-  p.setAttribute("aria-label","Pencil marks on a door post showing typical length: "+LEN.map(l=>NAMES[l[0]]+" "+Math.round(l[1])+" cm").join(", ")+"."+(cm===null?"":" At your baby's age, about "+Math.round(cm)+" cm."));
+  if(cm!==null){n.querySelector("span").textContent="about "+Math.round(cm)+" cm";n.dataset.to=pct(cm);if(p.classList.contains("seen"))n.style.bottom=pct(cm)+"%"}
+  p.setAttribute("aria-label","Measuring board with typical lengths: "+LEN.map(l=>NAMES[l[0]]+" "+Math.round(l[1])+" cm").join(", ")+"."+(cm===null?"":" At your baby's age, about "+Math.round(cm)+" cm."));
 }
 
 /* ---------- The guide ---------- */
@@ -90,7 +102,8 @@ function render(){
   for(const k of ["food","vax","watch","safe","you","ahead"])$(k+"-list").innerHTML=s[k].map(d=>`<li>${words(d)}</li>`).join("");
   $("you").hidden=!s.you.length;
   $("dock").querySelector('[href="#you"]').hidden=!s.you.length;
-  drawPost();
+  $("pick").classList.toggle("set",!!a);
+  drawRule();scene();
 }
 function count(s){
   const n=(st.done[s.id]||[]).length,all=n===s.daily.length;
@@ -125,11 +138,12 @@ $("hits").addEventListener("click",e=>{
 });
 
 /* ---------- Day and evening ---------- */
-const root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)");
+const dark=matchMedia("(prefers-color-scheme: dark)");
 function theme(){
   const t=st.theme||(dark.matches?"night":"day");root.dataset.dsTheme=t;
   $("theme").setAttribute("aria-pressed",t==="night");
-  document.querySelector("meta[name=theme-color]").content=getComputedStyle(root).getPropertyValue("--ds-page").trim();
+  scene();
+  document.querySelector("meta[name=theme-color]").content=getComputedStyle(root).getPropertyValue("--wall").trim();
 }
 $("theme").addEventListener("click",()=>{st.theme=root.dataset.dsTheme==="night"?"day":"night";save();theme()});
 dark.addEventListener("change",theme);
@@ -147,6 +161,14 @@ function spy(){
 
 theme();render();
 $("q").value=st.q||"";search();
+
+/* ---------- Things settle into place the first time they are seen ---------- */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  seen.unobserve(e.target);e.target.classList.add("seen");
+  const n=e.target.querySelector(".now");if(n&&n.dataset.to)n.style.bottom=n.dataset.to+"%";
+}),{threshold:.35});
+document.querySelectorAll(".thing,.rule").forEach(x=>seen.observe(x));
 
 /* ---------- Come back to the same place ---------- */
 let tm;
